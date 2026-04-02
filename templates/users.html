@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Users</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background: linear-gradient(135deg, beige, orange);
+        min-height: 100vh;
+        margin: 0;
+        padding: 40px 20px;
+        font-family: Arial, sans-serif;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      h1 {
+        color: #2d6a4f;
+        margin: 0;
+        font-size: 1.8rem;
+      }
+
+      .count-badge {
+        background-color: #2d6a4f;
+        color: white;
+        border-radius: 999px;
+        padding: 2px 10px;
+        font-size: 0.85rem;
+        font-weight: bold;
+      }
+
+      .btn {
+        background-color: #2d6a4f;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 16px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: background-color 0.2s;
+      }
+
+      .btn:hover {
+        background-color: #1b4332;
+      }
+
+      .table-wrapper {
+        background-color: #fffdf7;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      thead {
+        background-color: #2d6a4f;
+        color: white;
+      }
+
+      th {
+        padding: 14px 20px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 0.9rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      th:last-child,
+      td:last-child {
+        text-align: right;
+      }
+
+      .btn-edit {
+        background-color: #2d6a4f;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 6px 14px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: background-color 0.2s;
+      }
+
+      .btn-edit:hover {
+        background-color: #1b4332;
+      }
+
+      .btn-delete {
+        background-color: #c0392b;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 6px 14px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+
+      .btn-delete:hover {
+        background-color: #922b21;
+      }
+
+      .action-cell {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+      }
+
+      td {
+        padding: 14px 20px;
+        border-bottom: 1px solid #e8e0d0;
+        color: #333;
+        font-size: 0.95rem;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      tbody tr:hover {
+        background-color: #f0faf2;
+      }
+
+      td:first-child {
+        color: #888;
+        font-size: 0.85rem;
+        width: 60px;
+      }
+
+      .empty {
+        text-align: center;
+        padding: 60px 20px;
+        color: #aaa;
+        font-size: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="header-left">
+          <h1>All Users</h1>
+          <span class="count-badge">{{ users | length }}</span>
+        </div>
+        <a href="/" class="btn">+ New User</a>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>First Name</th>
+              <th>Last Name</th>
+              <th>Email</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for user in users %}
+            <tr>
+              <td>{{ user.id }}</td>
+              <td>{{ user.first_name }}</td>
+              <td>{{ user.last_name }}</td>
+              <td>{{ user.email }}</td>
+              <td>
+                <div class="action-cell">
+                  <a href="/update/{{ user.id }}" class="btn-edit">Edit</a>
+                  <form action="/delete/{{ user.id }}" method="POST" onsubmit="return confirm('Delete this user?')">
+                    <button type="submit" class="btn-delete">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="5" class="empty">No users yet. Be the first to sign up!</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

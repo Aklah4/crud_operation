@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit User</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background: linear-gradient(135deg, beige, orange);
+        min-height: 100vh;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 40px 20px;
+      }
+
+      .container {
+        max-width: 520px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        color: #2d6a4f;
+        margin-bottom: 24px;
+      }
+
+      .form-card {
+        background-color: #fffdf7;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        padding: 32px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        color: #2d6a4f;
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid #d8cfc0;
+        border-radius: 6px;
+        background-color: #f5f0e8;
+        font-size: 14px;
+        outline: none;
+      }
+
+      input:focus {
+        border-color: #2d6a4f;
+      }
+
+      .hint {
+        font-size: 12px;
+        color: #999;
+        margin-top: 4px;
+      }
+
+      .btn-row {
+        display: flex;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      button {
+        padding: 10px 24px;
+        background-color: #2d6a4f;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+
+      button:hover {
+        background-color: #1b4332;
+      }
+
+      a.cancel {
+        padding: 10px 24px;
+        background-color: #d8cfc0;
+        color: #333;
+        text-decoration: none;
+        font-size: 14px;
+        border-radius: 6px;
+        display: inline-block;
+        transition: background-color 0.2s;
+      }
+
+      a.cancel:hover {
+        background-color: #c8bfb0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Edit User</h1>
+
+      <div class="form-card">
+        <form action="/update/{{ user.id }}" method="POST">
+          <div class="form-group">
+            <label for="firstname">First Name</label>
+            <input
+              type="text"
+              id="firstname"
+              name="firstname"
+              value="{{ user.first_name }}"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="lastname">Last Name</label>
+            <input
+              type="text"
+              id="lastname"
+              name="lastname"
+              value="{{ user.last_name }}"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              value="{{ user.email }}"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">New Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Leave blank to keep current password"
+            />
+            <p class="hint">Leave blank to keep the current password.</p>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit">Save Changes</button>
+            <a href="/users" class="cancel">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

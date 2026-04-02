@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up</title>
+    <style>
+      body {
+        background: linear-gradient(135deg, beige, orange);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+      }
+
+      form {
+        text-align: center;
+      }
+
+      input {
+        display: block;
+        margin: 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Sign Up</h2>
+
+    <form action="/" method="POST">
+      <label for="firstname">First Name:</label><br />
+      <input type="text" id="firstname" name="firstname" /><br /><br />
+
+      <label for="lastname">Last Name:</label><br />
+      <input type="text" id="lastname" name="lastname" /><br /><br />
+
+      <label for="email">Email:</label><br />
+      <input type="email" id="email" name="email" /><br /><br />
+
+      <label for="password">Password:</label><br />
+      <input type="password" id="password" name="password" /><br /><br />
+
+      <button type="submit">Sign Up</button>
+    </form>
+  </body>
+</html>
